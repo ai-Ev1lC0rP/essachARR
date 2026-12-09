@@ -6,12 +6,14 @@ This directory contains the SolutionTemplate component which provides a consiste
 
 1. Create a new solution component in the solutions directory
 2. Import the template:
+
 ```typescript
-import SolutionTemplate from '../templates/SolutionTemplate';
+import SolutionTemplate from "../templates/SolutionTemplate";
 ```
 
 3. Define your solution-specific data following the SolutionPageProps interface
 4. Return the template with your data:
+
 ```typescript
 return <SolutionTemplate {...solutionData} />;
 ```
@@ -24,22 +26,22 @@ interface SolutionPageProps {
   title: string;
   subtitle: string;
   description: string;
-  
+
   // Features section
   features: Feature[];
-  
+
   // Stats section
   stats: Stat[];
-  
+
   // How it works steps (optional)
   steps?: Step[];
-  
+
   // Additional sections data (optional)
   benefits?: Array<{
     title: string;
     description: string;
   }>;
-  
+
   // Route for CTA
   ctaLink: string;
 }

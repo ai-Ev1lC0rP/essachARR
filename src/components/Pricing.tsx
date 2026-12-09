@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Menu, X, Check } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X, Check } from "lucide-react";
 
 const Pricing: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -10,8 +10,8 @@ const Pricing: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const plans = [
@@ -24,8 +24,8 @@ const Pricing: React.FC = () => {
         "Analytics dashboard",
         "Up to 5 team members",
         "24/7 email support",
-        "1 project"
-      ]
+        "1 project",
+      ],
     },
     {
       name: "Professional",
@@ -37,9 +37,9 @@ const Pricing: React.FC = () => {
         "Up to 15 team members",
         "Priority support",
         "5 projects",
-        "API access"
+        "API access",
       ],
-      popular: true
+      popular: true,
     },
     {
       name: "Enterprise",
@@ -52,41 +52,71 @@ const Pricing: React.FC = () => {
         "24/7 phone support",
         "Unlimited projects",
         "Custom integrations",
-        "Dedicated account manager"
-      ]
-    }
+        "Dedicated account manager",
+      ],
+    },
   ];
 
   return (
     <div className="min-h-screen bg-gradient-radial from-white via-shr-50/30 to-shr-100/20">
       {/* Navigation */}
-      <nav className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/80 backdrop-blur-md shadow-lg' : 'bg-transparent'
-      }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
+      <nav
+        className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+          isScrolled
+            ? "bg-white/80 shadow-lg backdrop-blur-md"
+            : "bg-transparent"
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 justify-between">
             <div className="flex items-center">
-              <Link to="/" className="text-2xl font-bold bg-gradient-to-r from-shr-primary to-shr-accent1 bg-clip-text text-transparent">
+              <Link
+                to="/"
+                className="bg-gradient-to-r from-shr-primary to-shr-accent1 bg-clip-text text-2xl font-bold text-transparent"
+              >
                 SHR-Technology
               </Link>
             </div>
-            
+
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              <Link to="/solutions" className="text-shr-700 hover:text-shr-primary transition-colors duration-300">Solutions</Link>
-              <Link to="/pricing" className="text-shr-700 hover:text-shr-primary transition-colors duration-300">Pricing</Link>
-              <Link to="/about" className="text-shr-700 hover:text-shr-primary transition-colors duration-300">About</Link>
-              <Link to="/contact" className="text-shr-700 hover:text-shr-primary transition-colors duration-300">Contact</Link>
-              <Link to="/get-started" className="bg-gradient-to-r from-shr-primary to-shr-accent1 text-white px-6 py-2 rounded-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-shr-primary/50">
+            <div className="hidden items-center space-x-8 md:flex">
+              <Link
+                to="/solutions"
+                className="text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                Solutions
+              </Link>
+              <Link
+                to="/pricing"
+                className="text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                Pricing
+              </Link>
+              <Link
+                to="/about"
+                className="text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                About
+              </Link>
+              <Link
+                to="/contact"
+                className="text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                Contact
+              </Link>
+              <Link
+                to="/get-started"
+                className="rounded-lg bg-gradient-to-r from-shr-primary to-shr-accent1 px-6 py-2 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-shr-primary/50"
+              >
                 Get Started
               </Link>
             </div>
 
             {/* Mobile menu button */}
-            <div className="md:hidden flex items-center">
+            <div className="flex items-center md:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-shr-700 hover:text-shr-primary transition-colors duration-300"
+                className="text-shr-700 transition-colors duration-300 hover:text-shr-primary"
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -96,13 +126,36 @@ const Pricing: React.FC = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden absolute w-full bg-white/95 backdrop-blur-md">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              <Link to="/solutions" className="block w-full text-left px-3 py-2 text-shr-700 hover:text-shr-primary transition-colors duration-300">Solutions</Link>
-              <Link to="/pricing" className="block w-full text-left px-3 py-2 text-shr-700 hover:text-shr-primary transition-colors duration-300">Pricing</Link>
-              <Link to="/about" className="block w-full text-left px-3 py-2 text-shr-700 hover:text-shr-primary transition-colors duration-300">About</Link>
-              <Link to="/contact" className="block w-full text-left px-3 py-2 text-shr-700 hover:text-shr-primary transition-colors duration-300">Contact</Link>
-              <Link to="/get-started" className="block w-full text-left px-3 py-2 bg-gradient-to-r from-shr-primary to-shr-accent1 text-white rounded-lg hover:scale-105 transition-all duration-300">
+          <div className="absolute w-full bg-white/95 backdrop-blur-md md:hidden">
+            <div className="space-y-1 px-2 pb-3 pt-2">
+              <Link
+                to="/solutions"
+                className="block w-full px-3 py-2 text-left text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                Solutions
+              </Link>
+              <Link
+                to="/pricing"
+                className="block w-full px-3 py-2 text-left text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                Pricing
+              </Link>
+              <Link
+                to="/about"
+                className="block w-full px-3 py-2 text-left text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                About
+              </Link>
+              <Link
+                to="/contact"
+                className="block w-full px-3 py-2 text-left text-shr-700 transition-colors duration-300 hover:text-shr-primary"
+              >
+                Contact
+              </Link>
+              <Link
+                to="/get-started"
+                className="block w-full rounded-lg bg-gradient-to-r from-shr-primary to-shr-accent1 px-3 py-2 text-left text-white transition-all duration-300 hover:scale-105"
+              >
                 Get Started
               </Link>
             </div>
@@ -111,8 +164,8 @@ const Pricing: React.FC = () => {
       </nav>
 
       {/* Hero Section */}
-      <div className="relative pt-24 pb-16 sm:pt-32 lg:pt-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative pb-16 pt-24 sm:pt-32 lg:pt-40">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl font-bold sm:text-5xl lg:text-6xl">
               <span className="block text-shr-800">Simple, Transparent</span>
@@ -120,8 +173,9 @@ const Pricing: React.FC = () => {
                 Pricing Plans
               </span>
             </h1>
-            <p className="mt-6 text-lg text-shr-700/80 max-w-2xl mx-auto">
-              Choose the perfect plan for your business needs. All plans include our core features with varying levels of support and capabilities.
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-shr-700/80">
+              Choose the perfect plan for your business needs. All plans include
+              our core features with varying levels of support and capabilities.
             </p>
           </div>
         </div>
@@ -129,29 +183,37 @@ const Pricing: React.FC = () => {
 
       {/* Pricing Grid */}
       <div className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 md:grid-cols-3">
             {plans.map((plan) => (
               <div
                 key={plan.name}
-                className={`relative bg-white rounded-xl shadow-xl p-8 ${
-                  plan.popular ? 'ring-2 ring-shr-primary' : ''
+                className={`relative rounded-xl bg-white p-8 shadow-xl ${
+                  plan.popular ? "ring-2 ring-shr-primary" : ""
                 }`}
               >
                 {plan.popular && (
-                  <div className="absolute top-0 right-6 transform -translate-y-1/2">
-                    <div className="inline-flex px-4 py-1 rounded-full text-sm font-semibold bg-shr-primary text-white">
+                  <div className="absolute right-6 top-0 -translate-y-1/2 transform">
+                    <div className="inline-flex rounded-full bg-shr-primary px-4 py-1 text-sm font-semibold text-white">
                       Most Popular
                     </div>
                   </div>
                 )}
                 <div className="text-center">
-                  <h3 className="text-2xl font-bold text-shr-800">{plan.name}</h3>
+                  <h3 className="text-2xl font-bold text-shr-800">
+                    {plan.name}
+                  </h3>
                   <div className="mt-4 flex items-baseline justify-center">
-                    <span className="text-5xl font-extrabold text-shr-800">{plan.price}</span>
-                    {plan.price !== "Custom" && <span className="ml-1 text-xl text-shr-700">/month</span>}
+                    <span className="text-5xl font-extrabold text-shr-800">
+                      {plan.price}
+                    </span>
+                    {plan.price !== "Custom" && (
+                      <span className="ml-1 text-xl text-shr-700">/month</span>
+                    )}
                   </div>
-                  <p className="mt-4 text-sm text-shr-700">{plan.description}</p>
+                  <p className="mt-4 text-sm text-shr-700">
+                    {plan.description}
+                  </p>
                 </div>
                 <ul className="mt-8 space-y-4">
                   {plan.features.map((feature) => (
@@ -166,10 +228,10 @@ const Pricing: React.FC = () => {
                 <div className="mt-8">
                   <Link
                     to="/get-started"
-                    className={`block w-full text-center px-6 py-3 rounded-lg font-medium transition-all duration-300 ${
+                    className={`block w-full rounded-lg px-6 py-3 text-center font-medium transition-all duration-300 ${
                       plan.popular
-                        ? 'bg-gradient-to-r from-shr-primary to-shr-accent1 text-white hover:shadow-lg hover:shadow-shr-primary/50'
-                        : 'bg-shr-700/10 text-shr-700 hover:bg-shr-700/20'
+                        ? "bg-gradient-to-r from-shr-primary to-shr-accent1 text-white hover:shadow-lg hover:shadow-shr-primary/50"
+                        : "bg-shr-700/10 text-shr-700 hover:bg-shr-700/20"
                     }`}
                   >
                     Get Started
@@ -182,38 +244,123 @@ const Pricing: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-shr-secondary/20">
-        <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <footer className="border-t border-shr-secondary/20 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             <div>
-              <h3 className="text-sm font-semibold text-shr-800 tracking-wider uppercase">Solutions</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-shr-800">
+                Solutions
+              </h3>
               <ul className="mt-4 space-y-4">
-                <li><Link to="/solutions/marketing" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Marketing</Link></li>
-                <li><Link to="/solutions/analytics" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Analytics</Link></li>
-                <li><Link to="/solutions/commerce" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Commerce</Link></li>
+                <li>
+                  <Link
+                    to="/solutions/marketing"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Marketing
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/solutions/analytics"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Analytics
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/solutions/commerce"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Commerce
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-shr-800 tracking-wider uppercase">Support</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-shr-800">
+                Support
+              </h3>
               <ul className="mt-4 space-y-4">
-                <li><Link to="/docs" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Documentation</Link></li>
-                <li><Link to="/guides" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Guides</Link></li>
-                <li><Link to="/contact" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Contact</Link></li>
+                <li>
+                  <Link
+                    to="/docs"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Documentation
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/guides"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Guides
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/contact"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Contact
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-shr-800 tracking-wider uppercase">Company</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-shr-800">
+                Company
+              </h3>
               <ul className="mt-4 space-y-4">
-                <li><Link to="/about" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">About</Link></li>
-                <li><Link to="/blog" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Blog</Link></li>
-                <li><Link to="/careers" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Careers</Link></li>
+                <li>
+                  <Link
+                    to="/about"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/blog"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/careers"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Careers
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-shr-800 tracking-wider uppercase">Legal</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-shr-800">
+                Legal
+              </h3>
               <ul className="mt-4 space-y-4">
-                <li><Link to="/privacy" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Privacy</Link></li>
-                <li><Link to="/terms" className="text-shr-700/70 hover:text-shr-primary transition-colors duration-300">Terms</Link></li>
+                <li>
+                  <Link
+                    to="/privacy"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/terms"
+                    className="text-shr-700/70 transition-colors duration-300 hover:text-shr-primary"
+                  >
+                    Terms
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

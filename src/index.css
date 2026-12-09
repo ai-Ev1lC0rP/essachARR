@@ -26,7 +26,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-shr-primary/50 rounded-full;
+  @apply rounded-full bg-shr-primary/50;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -42,7 +42,9 @@ body {
 .fade-enter-active {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 500ms ease-in-out, transform 500ms ease-out;
+  transition:
+    opacity 500ms ease-in-out,
+    transform 500ms ease-out;
 }
 
 .fade-exit {
@@ -53,7 +55,9 @@ body {
 .fade-exit-active {
   opacity: 0;
   transform: translateY(-20px);
-  transition: opacity 500ms ease-in-out, transform 500ms ease-out;
+  transition:
+    opacity 500ms ease-in-out,
+    transform 500ms ease-out;
 }
 
 /* Section spacing */

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 interface UseIntersectionObserverProps {
   threshold?: number;
@@ -8,8 +8,8 @@ interface UseIntersectionObserverProps {
 
 export const useIntersectionObserver = ({
   threshold = 0.1,
-  rootMargin = '0px',
-  triggerOnce = false
+  rootMargin = "0px",
+  triggerOnce = false,
 }: UseIntersectionObserverProps = {}) => {
   const [isVisible, setIsVisible] = useState(false);
   const [hasTriggered, setHasTriggered] = useState(false);
@@ -22,7 +22,7 @@ export const useIntersectionObserver = ({
     const observer = new IntersectionObserver(
       ([entry]) => {
         const isElementVisible = entry.isIntersecting;
-        
+
         if (triggerOnce) {
           if (isElementVisible) {
             setIsVisible(true);
@@ -33,7 +33,7 @@ export const useIntersectionObserver = ({
           setIsVisible(isElementVisible);
         }
       },
-      { threshold, rootMargin }
+      { threshold, rootMargin },
     );
 
     observer.observe(element);
