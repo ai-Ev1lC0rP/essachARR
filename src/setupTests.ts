@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import "@testing-library/jest-dom";
 
 const mockIntersectionObserver = jest.fn();
 mockIntersectionObserver.mockReturnValue({
@@ -8,7 +8,8 @@ mockIntersectionObserver.mockReturnValue({
   takeRecords: () => [],
 });
 
-window.IntersectionObserver = mockIntersectionObserver as unknown as typeof IntersectionObserver;
+window.IntersectionObserver =
+  mockIntersectionObserver as unknown as typeof IntersectionObserver;
 window.scrollTo = jest.fn();
 
 // Extend window interface to avoid TypeScript errors

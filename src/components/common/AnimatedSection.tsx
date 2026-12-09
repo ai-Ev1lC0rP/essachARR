@@ -1,19 +1,19 @@
-import React from 'react';
-import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
+import React from "react";
+import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 
 interface AnimatedSectionProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  direction?: 'up' | 'down' | 'left' | 'right';
+  direction?: "up" | "down" | "left" | "right";
   triggerOnce?: boolean;
 }
 
 export const AnimatedSection: React.FC<AnimatedSectionProps> = ({
   children,
-  className = '',
+  className = "",
   delay = 0,
-  direction = 'up',
+  direction = "up",
   triggerOnce = true,
 }) => {
   const { elementRef, isVisible } = useIntersectionObserver({
@@ -23,16 +23,16 @@ export const AnimatedSection: React.FC<AnimatedSectionProps> = ({
 
   const getTransformValue = () => {
     switch (direction) {
-      case 'up':
-        return 'translateY(30px)';
-      case 'down':
-        return 'translateY(-30px)';
-      case 'left':
-        return 'translateX(30px)';
-      case 'right':
-        return 'translateX(-30px)';
+      case "up":
+        return "translateY(30px)";
+      case "down":
+        return "translateY(-30px)";
+      case "left":
+        return "translateX(30px)";
+      case "right":
+        return "translateX(-30px)";
       default:
-        return 'translateY(30px)';
+        return "translateY(30px)";
     }
   };
 
@@ -42,7 +42,7 @@ export const AnimatedSection: React.FC<AnimatedSectionProps> = ({
       className={`transition-all duration-1000 ease-out ${className}`}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translate(0)' : getTransformValue(),
+        transform: isVisible ? "translate(0)" : getTransformValue(),
         transitionDelay: `${delay}ms`,
       }}
     >
