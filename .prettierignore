@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+out/
+coverage/
+.next/
+
+# Lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+npm-shrinkwrap.json
+
+# Caches
+.cache/
+.eslintcache
+.parcel-cache/
+*.tsbuildinfo
+.turbo/
+
+# Vendored
+vendor/
+third_party/
+
+# Generated
+*.generated.*
+**/generated/
+
+# Minified
+*.min.js
+*.min.css
+*.min.html
+*.min.map
+
+# Secrets and local env
+.env
+.env.*
+
+# VCS
+.git/

@@ -124,6 +124,20 @@ The platform uses a hierarchical navigation:
 4. Access the application at http://localhost:3000 🌐
 5. Changes to source files will trigger hot-reload 🔄
 
+### ✨ Formatting
+Prettier formats this repo. Install dependencies on the host — the Docker
+dev service does not mount the Prettier config — then format or check:
+
+```bash
+npm install
+npm run format
+npm run format:check
+```
+
+`npm run format` rewrites files in place. `npm run format:check` exits
+non-zero when anything is unformatted. GitHub Actions runs that check on
+push and pull request.
+
 ### 🎨 Styling Guidelines
 - Use Tailwind utility classes 🎯
 - Follow BEM-like naming for custom classes 📝
@@ -186,7 +200,7 @@ When creating new solution pages:
 
 ### 🛠️ Phase 5: Development Tools
 - [ ] Set up ESLint configuration
-- [ ] Implement Prettier
+- [x] Implement Prettier
 - [ ] Add Jest testing framework
 - [ ] Set up Cypress for E2E testing
 - [ ] Create CI/CD pipeline
